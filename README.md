@@ -13,11 +13,14 @@ https://github.com/liquidslr/leetcode-company-wise-problems
 ### HLD Playlist Shreyansh Jain
 https://youtube.com/playlist?list=PL6W8uoQQ2c63W58rpNFDwdrBnq5G3EfT7&si=7xcAvnWjwZKUCzT0
 
+### HLD Examples
+https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly
+
 ### LLD Playlist Shreyansh Jain
 https://youtube.com/playlist?list=PL6W8uoQQ2c61X_9e6Net0WdYZidm7zooW&si=LK5WkxJeBwWYbQKa
 
+### Learn LLD - Algo Master
+https://algomaster.io/learn/low-level-design/how-to-learn-lld
+
 ### LLD Code Examples
 https://github.com/ashishps1/awesome-low-level-design/tree/main/solutions/java/src
-
-### HLD Examples
-https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly
