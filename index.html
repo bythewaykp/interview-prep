@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interview Prep</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9' stroke='%23d97757' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<!-- Tracks the Striver lists. Ticks are saved to the .md files next to this page.
+<!-- Tracks the Striver lists. The .md files next to this page are the only source of truth.
      Colors from claude.com. Font licenses are at the end of this file. -->
 <style>
 @font-face {
@@ -118,6 +118,10 @@ li.solved button > span { text-decoration: line-through; color: var(--muted) }
 .toast:not(:has(p:not(:empty))) { opacity: 0; pointer-events: none; padding: 0; height: 0 }
 .empty { text-align: center; color: var(--muted); padding: 2rem }
 .empty button { display: block; margin: 1rem auto 0; color: var(--ink) }
+#setup { max-width: 34rem; margin: auto; text-align: center }
+#setup p { color: var(--muted); margin-bottom: 1rem }
+#setup #problem:not(:empty) { color: var(--ink) }
+#setup #problem:empty { margin: 0 }
 #note { text-align: center; color: var(--muted); font-size: .875rem; margin-top: .75rem }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 </style>
@@ -129,6 +133,13 @@ li.solved button > span { text-decoration: line-through; color: var(--muted) }
   <div class="row"><div id="lists" class="row" role="group" aria-label="List"></div></div>
 </header>
 <main>
+<section id="setup" hidden>
+  <h1>Open your lists.</h1>
+  <p id="ask"></p>
+  <p id="problem" role="alert"></p>
+  <button id="connect" class="primary"></button>
+</section>
+<div id="app" hidden>
   <h1>One problem at a time.</h1>
   <p id="summary"></p>
   <progress id="overall" aria-label="Overall progress"></progress>
@@ -146,487 +157,9 @@ li.solved button > span { text-decoration: line-through; color: var(--muted) }
   </div>
   <div id="doc"></div>
   <div class="toast"><p id="said" role="status"></p><p id="error" role="alert"></p><button id="undo" hidden>Undo</button><button id="retry" hidden></button></div>
+</div>
 </main>
 </div>
-<!-- Starting copies, shown until the page may read the real .md files. -->
-<script type="text/markdown" id="striver-list-dsa.md">
-# Striver's 180 – Master DSA Patterns
-
-Source: https://takeuforward.org/prep-hub/strivers-180-master-dsa-patterns
-179 problems. Mark `[x]` when done.
-
-# Arrays
-
-### Linear Scan
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 1 | Majority Element-I | Core | [ ] |
-| 2 | Kadane's Algorithm | Core | [ ] |
-| 3 | Majority Element-II | Core | [ ] |
-| 4 | Maximum Product Subarray in an Array | Core | [ ] |
-
-### Two Pointers
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 5 | Sort an array of 0's 1's and 2's | Core | [ ] |
-| 6 | 3 Sum | Core | [ ] |
-| 7 | Next Permutation | Core | [ ] |
-| 8 | 4 Sum | Pro | [ ] |
-| 9 | Merge two sorted arrays without extra space | Core | [ ] |
-| 10 | Trapping Rainwater | Pro | [ ] |
-
-### Divide and Conquer
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 11 | Count Inversions | Pro | [ ] |
-| 12 | Reverse Pairs | Pro | [ ] |
-
-# Hashing
-
-### Hashing & Prefix Sums
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 13 | Two Sum | Basic | [ ] |
-| 14 | Longest Consecutive Sequence in an Array | Core | [ ] |
-| 15 | Longest subarray with sum K | Core | [ ] |
-| 16 | Count subarrays with given sum | Core | [ ] |
-| 17 | Count subarrays with given xor K | Pro | [ ] |
-
-# Binary Search
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 18 | Find peak element | Core | [ ] |
-| 19 | Find minimum in Rotated Sorted Array | Core | [ ] |
-| 20 | Search in rotated sorted array-II | Core | [ ] |
-| 21 | Single element in sorted array | Core | [ ] |
-| 22 | Search in 2D matrix - II | Core | [ ] |
-| 23 | Find Peak Element - II | Core | [ ] |
-
-### Search on Answer
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 24 | Find Nth root of a number | Core | [ ] |
-| 25 | Koko eating bananas | Pro | [ ] |
-| 26 | Aggressive Cows | Pro | [ ] |
-| 27 | Book Allocation Problem | Pro | [ ] |
-| 28 | Matrix Median | Pro | [ ] |
-
-### Partition Search
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 29 | Kth element of 2 sorted arrays | Pro | [ ] |
-| 30 | Median of 2 sorted arrays | Pro | [ ] |
-
-# Sliding Window and Two Pointers
-
-### Sliding Window
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 31 | Longest Substring Without Repeating Characters | Core | [ ] |
-| 32 | Maximum Points You Can Obtain from Cards | Core | [ ] |
-| 33 | Max Consecutive Ones III | Core | [ ] |
-| 34 | Longest Repeating Character Replacement | Pro | [ ] |
-| 35 | Longest Substring With At Most K Distinct Characters | Pro | [ ] |
-| 36 | Minimum Window Substring | Pro | [ ] |
-
-### Counting Windows
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 37 | Number of Substrings Containing All Three Characters | Core | [ ] |
-| 38 | Binary Subarrays With Sum | Core | [ ] |
-| 39 | Count number of Nice subarrays | Pro | [ ] |
-
-# Recursion and Backtracking
-
-### Subsets & Combinations
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 40 | Power Set | Core | [ ] |
-| 41 | Generate Parentheses | Core | [ ] |
-| 42 | Letter Combinations of a Phone Number | Pro | [ ] |
-| 43 | Combination Sum | Core | [ ] |
-| 44 | Combination Sum II | Core | [ ] |
-| 45 | Subsets II | Core | [ ] |
-| 46 | Palindrome partitioning | Pro | [ ] |
-
-### Backtracking
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 47 | Word Search | Pro | [ ] |
-| 48 | N Queen | Pro | [ ] |
-| 49 | Sudoku Solver | Pro | [ ] |
-
-# Linked List
-
-### Fast & Slow Pointers
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 50 | Find Middle of Linked List | Basic | [ ] |
-| 51 | Find the intersection point of Y LL | Core | [ ] |
-| 52 | Check if LL is palindrome or not | Core | [ ] |
-| 53 | Detect a loop in LL | Core | [ ] |
-| 54 | Remove Nth node from the back of the LL | Core | [ ] |
-| 55 | Find the starting point in LL | Core | [ ] |
-| 56 | Length of loop in LL | Core | [ ] |
-
-### Reversal & Rewiring
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 57 | Reverse a LL | Core | [ ] |
-| 58 | Merge two Sorted Lists | Basic | [ ] |
-| 59 | Sort a Linked List of 0's 1's and 2's | Core | [ ] |
-| 60 | Add two numbers in Linked List | Core | [ ] |
-| 61 | Rotate a LL | Core | [ ] |
-| 62 | Sort LL | Core | [ ] |
-| 63 | Clone a LL with random and next pointer | Pro | [ ] |
-| 64 | Reverse LL in group of given size K | Pro | [ ] |
-| 65 | Flattening of LL | Pro | [ ] |
-
-# Stack and Queues
-
-### Monotonic Stack / Queue
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 66 | Next Greater Element | Core | [ ] |
-| 67 | Next Greater Element - 2 | Core | [ ] |
-| 68 | Stock span problem | Core | [ ] |
-| 69 | Sum of Subarray Minimums | Core | [ ] |
-| 70 | Sum of Subarray Ranges | Core | [ ] |
-| 71 | Remove K Digits | Core | [ ] |
-| 72 | Sliding Window Maximum | Pro | [ ] |
-| 73 | Largest rectangle in a histogram | Pro | [ ] |
-| 74 | Maximum Rectangles | Pro | [ ] |
-
-### Data Structure Design
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 75 | Implement Min Stack | Core | [ ] |
-| 76 | Asteroid Collision | Core | [ ] |
-| 77 | Celebrity Problem | Core | [ ] |
-| 78 | LRU Cache | Pro | [ ] |
-| 79 | LFU Cache | Pro | [ ] |
-
-# Greedy Algorithms
-
-### Greedy
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 80 | Jump Game - I | Core | [ ] |
-| 81 | Valid Parenthesis Checker | Pro | [ ] |
-| 82 | Candy | Pro | [ ] |
-
-### Intervals & Scheduling
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 83 | N meetings in one room | Core | [ ] |
-| 84 | Insert Interval | Core | [ ] |
-| 85 | Non-overlapping Intervals | Core | [ ] |
-| 86 | Minimum number of platforms required for a railway | Core | [ ] |
-| 87 | Job sequencing Problem | Core | [ ] |
-
-# Heaps
-
-### Heap / Priority Queue
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 88 | Heapify Algorithm | Core | [ ] |
-| 89 | Build heap from a given Array | Core | [ ] |
-| 90 | Implement Min Heap | Core | [ ] |
-| 91 | K-th Largest element in an array | Pro | [ ] |
-| 92 | Find Median from Data Stream | Pro | [ ] |
-
-# Binary Trees
-
-### BFS
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 93 | Level Order Traversal | Core | [ ] |
-| 94 | Maximum Width of BT | Pro | [ ] |
-| 95 | Right/Left View of BT | Core | [ ] |
-| 96 | Top View of BT | Core | [ ] |
-| 97 | Print all nodes at a distance of K in BT | Pro | [ ] |
-| 98 | Minimum time taken to burn the BT from a given Node | Pro | [ ] |
-| 99 | Vertical Order Traversal | Pro | [ ] |
-
-### DFS / Tree DP
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 100 | Print root to leaf path in BT | Core | [ ] |
-| 101 | Diameter of Binary Tree | Core | [ ] |
-| 102 | Lowest Common Ancestor in BT | Pro | [ ] |
-| 103 | Boundary Traversal | Core | [ ] |
-| 104 | Construct a BT from Preorder and Inorder | Core | [ ] |
-| 105 | Morris Inorder Traversal | Pro | [ ] |
-| 106 | Maximum path sum | Pro | [ ] |
-| 107 | Serialize and De-serialize BT | Pro | [ ] |
-
-# Binary Search Trees
-
-### Inorder Traversal
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 108 | Insert a given node in BST | Core | [ ] |
-| 109 | LCA in BST | Core | [ ] |
-| 110 | Delete a node in BST | Core | [ ] |
-| 111 | Inorder successor and predecessor in BST | Core | [ ] |
-| 112 | Kth Smallest and Largest element in BST | Core | [ ] |
-| 113 | Check if a tree is a BST or not | Core | [ ] |
-| 114 | Construct a BST from a preorder traversal | Core | [ ] |
-| 115 | Two sum in BST | Core | [ ] |
-| 116 | Correct BST with two nodes swapped | Pro | [ ] |
-| 117 | Largest BST in Binary Tree | Pro | [ ] |
-
-# Graphs
-
-### BFS / DFS
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 118 | Flood fill algorithm | Core | [ ] |
-| 119 | Number of islands | Core | [ ] |
-| 120 | Rotten Oranges | Core | [ ] |
-| 121 | Distance of nearest cell having one | Core | [ ] |
-| 122 | Surrounded Regions | Core | [ ] |
-| 123 | Number of distinct islands | Core | [ ] |
-| 124 | Detect a cycle in an undirected graph | Core | [ ] |
-| 125 | Bipartite graph | Core | [ ] |
-
-### Ordering & Connectivity
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 126 | Detect a cycle in a directed graph | Core | [ ] |
-| 127 | Topological sort or Kahn's algorithm | Core | [ ] |
-| 128 | Course Schedule II | Pro | [ ] |
-| 129 | Alien Dictionary | Pro | [ ] |
-| 130 | Kosaraju's algorithm | Pro | [ ] |
-| 131 | Bridges in graph | Pro | [ ] |
-| 132 | Articulation point in graph | Pro | [ ] |
-
-### Shortest Path
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 133 | Shortest path in undirected graph with unit weights | Core | [ ] |
-| 134 | Shortest path in DAG | Core | [ ] |
-| 135 | Dijkstra's algorithm | Core | [ ] |
-| 136 | Path with minimum effort | Core | [ ] |
-| 137 | Cheapest flight within K stops | Pro | [ ] |
-| 138 | Bellman ford algorithm | Pro | [ ] |
-| 139 | Floyd warshall algorithm | Pro | [ ] |
-| 140 | Word ladder I | Pro | [ ] |
-| 141 | Word ladder II | Pro | [ ] |
-
-### DSU / MST
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 142 | Disjoint Set | Core | [ ] |
-| 143 | Find the MST weight | Core | [ ] |
-| 144 | Number of operations to make network connected | Core | [ ] |
-| 145 | Number of islands II | Pro | [ ] |
-| 146 | Making a large island | Pro | [ ] |
-
-# Dynamic Programming
-
-### State Transition DP
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 147 | Frog jump with K distances | Core | [ ] |
-| 148 | House robber | Core | [ ] |
-| 149 | Ninja's training | Core | [ ] |
-| 150 | Unique paths II | Pro | [ ] |
-| 151 | Best time to buy and sell stock with transaction fees | Core | [ ] |
-| 152 | Best time to buy and sell stock IV | Pro | [ ] |
-
-### Knapsack DP
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 153 | 0 and 1 Knapsack | Core | [ ] |
-| 154 | Partition a set into two subsets with minimum absolute sum difference | Pro | [ ] |
-| 155 | Target sum | Core | [ ] |
-| 156 | Coin change II | Pro | [ ] |
-
-### Sequence DP
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 157 | Longest common subsequence | Core | [ ] |
-| 158 | Longest common substring | Core | [ ] |
-| 159 | Longest palindromic subsequence | Core | [ ] |
-| 160 | Longest Increasing Subsequence | Core | [ ] |
-| 161 | Number of Longest Increasing Subsequences | Core | [ ] |
-| 162 | Edit distance | Pro | [ ] |
-| 163 | Wildcard matching | Pro | [ ] |
-
-### Partition DP
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 164 | Matrix chain multiplication | Pro | [ ] |
-| 165 | Palindrome partitioning II | Pro | [ ] |
-
-# Tries
-
-### Trie
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 166 | Trie Implementation and Advanced Operations | Core | [ ] |
-| 167 | Longest Word with All Prefixes | Core | [ ] |
-| 168 | Number of distinct substrings in a string | Pro | [ ] |
-| 169 | Maximum XOR of two numbers in an array | Core | [ ] |
-| 170 | Maximum Xor with an element from an array | Pro | [ ] |
-
-# Strings
-
-### String Matching
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 171 | Rabin Karp Algorithm | Pro | [ ] |
-| 172 | Z function | Pro | [ ] |
-| 173 | KMP Algorithm or LPS array | Pro | [ ] |
-| 174 | Shortest Palindrome | Pro | [ ] |
-
-# Bit Manipulation
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 175 | Power Set Bit Manipulation | Core | [ ] |
-| 176 | Single Number - II | Core | [ ] |
-| 177 | Single Number - III | Pro | [ ] |
-| 178 | Find the repeating and missing number | Core | [ ] |
-
-# Mathematics
-
-### Number Theory
-
-| # | Problem | Difficulty | Done |
-|---|---------|------------|------|
-| 179 | Print all primes till N | Core | [ ] |
-</script>
-<script type="text/markdown" id="striver-list-sql.md">
-# TUF SQL Practice Set (91 problems)
-
-Source: https://takeuforward.org/practice/sql
-Basic: 59, Core: 29, Pro: 3. "+N" means the site tags N more topics.
-
-| # | Problem | Difficulty | Topics | Done |
-|---|---------|------------|--------|------|
-| 1 | Email Duplicates | Basic | Aggregation & Grouping | [x] |
-| 2 | Match Employees With Their Salaries | Basic | Joins & Relationships | [x] |
-| 3 | Top Grade per Student | Core | Window Functions | [ ] |
-| 4 | Warmer Days | Core | Joins & Relationships +1 | [ ] |
-| 5 | Big Countries | Basic | Filtering & Sorting | [ ] |
-| 6 | Combine Active and Archived Users | Basic | Set Operations & Merging | [ ] |
-| 7 | Query Quality Analysis | Basic | Aggregation & Grouping +1 | [ ] |
-| 8 | All-Product Buyers | Core | Subqueries & Set Logic +1 | [ ] |
-| 9 | Highest Order Placing Customer | Basic | Aggregation & Grouping | [ ] |
-| 10 | Employees Earning More Than Their Manager | Basic | Joins & Relationships +1 | [ ] |
-| 11 | Odd Non-Boring Movies | Basic | Filtering & Sorting | [ ] |
-| 12 | Find the Most Recent Order for Each Product | Core | Window Functions +1 | [ ] |
-| 13 | Non-Referred Customers | Basic | Conditional Logic & NULL Handling +1 | [ ] |
-| 14 | Low Bonus Employees | Basic | Joins & Relationships +1 | [ ] |
-| 15 | Visitors Without Transactions | Basic | Joins & Relationships +1 | [ ] |
-| 16 | Unique Subjects per Teacher | Basic | Aggregation & Grouping | [ ] |
-| 17 | First Login Analysis | Basic | Aggregation & Grouping +1 | [ ] |
-| 18 | Immediate First Orders Percentage | Core | Aggregation & Grouping +2 | [ ] |
-| 19 | Customer Orders Overview | Basic | Joins & Relationships | [ ] |
-| 20 | Employees with the Highest Salary in Each Department | Core | Aggregation & Grouping +2 | [ ] |
-| 21 | Large Classes | Basic | Aggregation & Grouping | [ ] |
-| 22 | Node Classification | Core | Conditional Logic & NULL Handling +1 | [ ] |
-| 23 | Average Experience by Project | Basic | Aggregation & Grouping +1 | [ ] |
-| 24 | Salespersons Without RED Orders | Basic | Subqueries & Set Logic +1 | [ ] |
-| 25 | Top 3 Salaries per Department | Pro | Window Functions +1 | [ ] |
-| 26 | Product Selling Price Report | Basic | Aggregation & Grouping +3 | [ ] |
-| 27 | High-Report Managers | Core | Aggregation & Grouping +1 | [ ] |
-| 28 | Restaurant Payment Trends | Core | Window Functions +2 | [ ] |
-| 29 | Instant Food Delivery | Basic | Aggregation & Grouping +1 | [ ] |
-| 30 | Suggested Pages | Core | Joins & Relationships +1 | [ ] |
-| 31 | Find Missing Subtasks for Each Task | Pro | CTEs & Recursion +1 | [ ] |
-| 32 | Football Team Scores | Core | Aggregation & Grouping +2 | [ ] |
-| 33 | Find Continuous Ranges in Logs | Core | Window Functions +1 | [ ] |
-| 34 | Top Ratings in Feb 2020 | Core | Data Reshaping +3 | [ ] |
-| 35 | Most Frequent Travellers | Basic | Joins & Relationships +2 | [ ] |
-| 36 | Most Recent Three Orders for Each Customer | Core | Window Functions +1 | [ ] |
-| 37 | Inactive Sellers | Basic | Subqueries & Set Logic +2 | [ ] |
-| 38 | A & B Buyers Without C | Core | Aggregation & Grouping +2 | [ ] |
-| 39 | Inactive Customers | Basic | Subqueries & Set Logic +1 | [ ] |
-| 40 | Contest Participation Rate | Basic | Aggregation & Grouping +1 | [ ] |
-| 41 | Most Experienced Employees in Each Project | Core | Window Functions +1 | [ ] |
-| 42 | Available Seat Streaks | Basic | Joins & Relationships +1 | [ ] |
-| 43 | Combine Sales Records Without Deduplication | Basic | Set Operations & Merging | [ ] |
-| 44 | Track Continuous Periods of Task Failures and Successes | Pro | Window Functions +2 | [ ] |
-| 45 | Find Salaries Outside the Expected Range | Basic | Filtering & Sorting | [ ] |
-| 46 | Highest Non-Repeating Number | Basic | Aggregation & Grouping | [ ] |
-| 47 | Profitable Customers in 2021 | Basic | Filtering & Sorting +1 | [ ] |
-| 48 | Apples vs Oranges | Core | Aggregation & Grouping +1 | [ ] |
-| 49 | Most Frequently Ordered Product(s) for Each Customer | Core | Window Functions +2 | [ ] |
-| 50 | Kid-Friendly Movies in Last Month | Basic | Date & Time Functions +2 | [ ] |
-| 51 | Sales Analysis | Basic | Joins & Relationships | [ ] |
-| 52 | Follow-up Game Activity | Core | Window Functions +1 | [ ] |
-| 53 | Valid Triangle Check | Basic | Conditional Logic & NULL Handling | [ ] |
-| 54 | User Follower Count | Basic | Aggregation & Grouping | [ ] |
-| 55 | Swap Consecutive Seats | Core | Conditional Logic & NULL Handling | [ ] |
-| 56 | Exceeding Tweet Length | Basic | String Functions +1 | [ ] |
-| 57 | Find the Largest Window Between User Visits | Core | Window Functions +1 | [ ] |
-| 58 | Students Enrolled in Courses | Basic | Joins & Relationships | [ ] |
-| 59 | Merge Recent Orders from Multiple Sources | Basic | Set Operations & Merging +2 | [ ] |
-| 60 | Special Bonus Calculation | Basic | Conditional Logic & NULL Handling +1 | [ ] |
-| 61 | Order Count per Customer | Basic | Aggregation & Grouping +3 | [ ] |
-| 62 | Find Quiet Students in All Exams | Core | Subqueries & Set Logic +1 | [ ] |
-| 63 | Latest 2020 Login | Basic | Date & Time Functions +1 | [ ] |
-| 64 | Updated Bank Balances | Basic | Aggregation & Grouping +1 | [ ] |
-| 65 | Find the First Device Logged In by Each Player | Basic | Window Functions +1 | [ ] |
-| 66 | Students Enrolled in Non-Existent Departments | Basic | Subqueries & Set Logic +1 | [ ] |
-| 67 | CRM Automotive Sales Analysis | Basic | Aggregation & Grouping | [ ] |
-| 68 | Employees With or Without Salary Records | Basic | Joins & Relationships +1 | [ ] |
-| 69 | Employee Work Time Summary | Basic | Aggregation & Grouping | [ ] |
-| 70 | Find Transactions with Maximum Amount Per Day | Core | Window Functions | [ ] |
-| 71 | Incomplete Employee Records | Basic | Set Operations & Merging +1 | [ ] |
-| 72 | Frequent Actor-Director Duos | Basic | Aggregation & Grouping | [ ] |
-| 73 | Orphan Employees | Basic | Subqueries & Set Logic +1 | [ ] |
-| 74 | Filter Records Excluding a Specific Pattern | Basic | String Functions +1 | [ ] |
-| 75 | Find Team Size for Each Employee | Basic | Window Functions +1 | [ ] |
-| 76 | Employees and Their Departments | Basic | Joins & Relationships | [ ] |
-| 77 | Find Records Excluding a Given Set of Values | Basic | Filtering & Sorting | [ ] |
-| 78 | Employees With Confirmed Salary Records | Basic | Joins & Relationships | [ ] |
-| 79 | Table Join Operation | Basic | Joins & Relationships | [ ] |
-| 80 | Tennis Grand Slam Winners | Core | Data Reshaping +3 | [ ] |
-| 81 | Minimum Distance Between Points | Basic | Joins & Relationships +1 | [ ] |
-| 82 | Call Count Between Pairs | Core | Aggregation & Grouping +1 | [ ] |
-| 83 | Find All Employees Reporting to the Head of the Company | Core | CTEs & Recursion +1 | [ ] |
-| 84 | Reshape Products Data | Basic | Data Reshaping +1 | [ ] |
-| 85 | Employee Salary | Basic | Data Modification & Schema | [ ] |
-| 86 | Safe Investment Countries | Core | Set Operations & Merging +4 | [ ] |
-| 87 | System Settings | Basic | Data Modification & Schema | [ ] |
-| 88 | Warehouse Stock Manager | Basic | Aggregation & Grouping +1 | [ ] |
-| 89 | Boolean Expression Evaluator | Core | Joins & Relationships +1 | [ ] |
-| 90 | Suspended Accounts | Core | Joins & Relationships | [ ] |
-| 91 | Generate All Possible User-Category Pairs | Basic | Joins & Relationships | [ ] |
-</script>
 <script type="module">
 const FILES = ['striver-list-dsa.md', 'striver-list-sql.md'];
 let DATA = [], dir, live = false, texts = {}; // live: reading and writing the real files
@@ -695,12 +228,9 @@ async function load() {
   for (const f of FILES) fresh[f] = await (await (await dir.getFileHandle(f)).getFile()).text();
   const changed = FILES.some(f => fresh[f] !== texts[f]);
   texts = fresh; live = true;
-  if (changed) { build(); remember(); }
+  if (changed) build();
   return changed;
 }
-
-// Keeps the latest text, so the next visit opens with it before asking for anything.
-const remember = () => store('readwrite', kv => kv.put(texts, 'texts')).catch(() => {});
 
 // Browsers only let a page touch files after the user picks the folder. That
 // happens once; later visits need one click on "Allow".
@@ -713,13 +243,14 @@ async function connect() {
   }
   if (await dir.requestPermission({mode: 'readwrite'}) !== 'granted') throw new Error('the browser was not allowed to edit the folder');
   if (live) return;
+  const first = !DATA.length;
   let changed;
   try { changed = await load(); } catch (e) {
     dir = null; // wrong or moved folder, so the next try picks again
     throw e.name === 'NotFoundError' ? new Error('that folder does not hold ' + FILES.join(' and ')) : e;
   }
   store('readwrite', kv => kv.put(dir, 'dir')).catch(() => {});
-  if (changed) {
+  if (changed && !first) {
     start();
     throw Object.assign(new Error('the .md files had newer changes, which are now shown. Tick it again'), {refreshed: true});
   }
@@ -735,7 +266,7 @@ const write = (r, value) => queue = queue.catch(() => {}).then(async () => {
   const stream = await handle.createWritable();
   await stream.write(out);
   await stream.close(); // the file is only replaced here
-  texts[r.file] = out; remember();
+  texts[r.file] = out;
 });
 
 // IndexedDB remembers the chosen folder between visits.
@@ -938,209 +469,46 @@ $('act').onclick = async () => {
   announce(r, value ? picked : null);
 };
 
-for (const f of FILES) texts[f] = document.getElementById(f).textContent.slice(1); // after the tag's newline
-try {
-  texts = await store('readonly', kv => kv.get('texts')) || texts;
-  dir = await store('readonly', kv => kv.get('dir'));
-} catch {}
-build();
+function show() {
+  $('setup').hidden = true; $('app').hidden = false;
+  readUrl(); start(); render();
+}
+
+// Shown when the browser will not let the page read the lists yet.
+function setup(problem = '') {
+  const supported = !!window.showDirectoryPicker;
+  $('setup').hidden = false;
+  $('connect').hidden = !supported;
+  $('connect').textContent = dir ? 'Open lists' : 'Choose folder';
+  $('ask').textContent = !supported ? 'Open this page in Chrome or Edge. Other browsers cannot read the .md files next to it.'
+    : dir ? 'The browser may ask you to allow editing, so that ticks can be saved.'
+    : 'Choose the folder this page is in. It holds ' + FILES.join(' and ') + ', where ticks are saved.';
+  $('problem').textContent = problem;
+}
+
+$('connect').onclick = async () => {
+  try { await connect(); } catch (e) { return setup('Not opened: ' + e.message.replace(/\.$/, '') + '.'); }
+  show();
+  $('act').focus();
+};
+
+try { dir = await store('readonly', kv => kv.get('dir')); } catch {}
 try {
   if (dir && await dir.queryPermission({mode: 'readwrite'}) === 'granted') await load();
-} catch { dir = null; }
-readUrl();
-start();
-render();
+} catch { dir = null; } // moved or deleted folder
+// A web server can hand over the lists without asking. Saving still needs the folder.
+if (!live && location.protocol.startsWith('http')) {
+  try {
+    for (const f of FILES) {
+      const res = await fetch(f, {cache: 'no-store'});
+      if (!res.ok) throw new Error(f);
+      texts[f] = await res.text();
+    }
+    build();
+  } catch { texts = {}; }
+}
+if (DATA.length) show(); else setup();
 </script>
 </body>
-<!--
-Font licenses
-
-Copyright 2014 The Source Serif 4 Project Authors (https://github.com/adobe-fonts/source-serif)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://openfontlicense.org
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
-
-Copyright 2022 The Instrument Sans Project Authors (https://github.com/Instrument/instrument-sans)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION & CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
 -->
 </html>
